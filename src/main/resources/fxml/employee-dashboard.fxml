@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<HBox spacing="20" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.EmployeeDashboardController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <!-- Left Navigation -->
+    <VBox spacing="10" styleClass="navigation-panel" prefWidth="200">
+        <Text styleClass="title" text="Employee Dashboard"/>
+        
+        <Button text="Profile" onAction="#handleProfile" styleClass="nav-button"/>
+        <Button text="Orders" onAction="#handleOrders" styleClass="nav-button"/>
+        <Button text="Deliveries" onAction="#handleDeliveries" styleClass="nav-button"/>
+        <Button text="Complaints" onAction="#handleComplaints" styleClass="nav-button"/>
+        <Button text="Feedback" onAction="#handleFeedback" styleClass="nav-button"/>
+        
+        <Region VBox.vgrow="ALWAYS"/>
+        <Button text="Logout" onAction="#handleLogout" styleClass="logout-button"/>
+    </VBox>
+
+    <!-- Main Content Area -->
+    <StackPane fx:id="contentArea" HBox.hgrow="ALWAYS">
+        <!-- Content will be loaded dynamically -->
+    </StackPane>
+</HBox> 

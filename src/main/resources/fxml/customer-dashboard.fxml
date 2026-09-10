@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurant.controller.CustomerDashboardController">
+    
+    <!-- Left Navigation -->
+    <left>
+        <VBox styleClass="nav-bar" spacing="10">
+            <Text styleClass="welcome-text" text="Welcome, " fx:id="welcomeText"/>
+            
+            <Button text="Profile" onAction="#showProfile" styleClass="nav-item"/>
+            <Button text="Place Order" onAction="#showPlaceOrder" styleClass="nav-item"/>
+            <Button text="My Orders" onAction="#showMyOrders" styleClass="nav-item"/>
+            <Button text="Feedback" onAction="#showFeedback" styleClass="nav-item"/>
+            <Button text="Complaints" onAction="#showComplaints" styleClass="nav-item"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="nav-item"/>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <StackPane fx:id="contentArea">
+            <!-- Content will be dynamically loaded here -->
+        </StackPane>
+    </center>
+</BorderPane> 

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<VBox spacing="20" styleClass="card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.EmployeeOrdersController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Text styleClass="title" text="Manage Orders"/>
+    
+    <!-- Order Filters -->
+    <HBox spacing="10">
+        <ComboBox fx:id="statusFilter" promptText="Filter by Status"/>
+        <ComboBox fx:id="typeFilter" promptText="Filter by Type"/>
+        <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+    </HBox>
+    
+    <!-- Orders Table -->
+    <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="orderIdColumn" text="Order ID"/>
+            <TableColumn fx:id="customerColumn" text="Customer"/>
+            <TableColumn fx:id="timeColumn" text="Order Time"/>
+            <TableColumn fx:id="typeColumn" text="Type"/>
+            <TableColumn fx:id="totalColumn" text="Total"/>
+            <TableColumn fx:id="statusColumn" text="Status"/>
+            <TableColumn fx:id="actionColumn" text="Action"/>
+        </columns>
+    </TableView>
+    
+    <!-- Order Details Section -->
+    <VBox fx:id="orderDetailsBox" spacing="10" visible="false">
+        <Text styleClass="subtitle" text="Order Details"/>
+        <TableView fx:id="itemsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="itemNameColumn" text="Item"/>
+                <TableColumn fx:id="quantityColumn" text="Quantity"/>
+                <TableColumn fx:id="priceColumn" text="Price"/>
+            </columns>
+        </TableView>
+        
+        <HBox spacing="10">
+            <Label fx:id="totalLabel" styleClass="total-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="acceptButton" text="Accept Order" onAction="#handleAcceptOrder" styleClass="primary-button"/>
+            <Button fx:id="rejectButton" text="Reject Order" onAction="#handleRejectOrder" styleClass="danger-button"/>
+            <Button fx:id="completeButton" text="Complete Order" onAction="#handleCompleteOrder" styleClass="success-button"/>
+            <Button text="Close" onAction="#handleCloseDetails" styleClass="secondary-button"/>
+        </HBox>
+    </VBox>
+</VBox> 

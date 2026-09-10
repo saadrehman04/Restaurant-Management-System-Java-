@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<VBox spacing="20" styleClass="card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.EmployeeFeedbackController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Text styleClass="title" text="Customer Feedback"/>
+    
+    <!-- Feedback Filters -->
+    <HBox spacing="10">
+        <ComboBox fx:id="ratingFilter" promptText="Filter by Rating"/>
+        <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+    </HBox>
+    
+    <!-- Feedback Table -->
+    <TableView fx:id="feedbackTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="customerColumn" text="Customer"/>
+            <TableColumn fx:id="ratingColumn" text="Rating"/>
+            <TableColumn fx:id="commentColumn" text="Comment"/>
+            <TableColumn fx:id="timeColumn" text="Time"/>
+        </columns>
+    </TableView>
+    
+    <!-- Statistics Section -->
+    <VBox spacing="10">
+        <Text styleClass="subtitle" text="Feedback Statistics"/>
+        <GridPane vgap="10" hgap="20">
+            <Label text="Average Rating:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label fx:id="averageRatingLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Total Feedback:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Label fx:id="totalFeedbackLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            
+            <Label text="5 Star Ratings:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <Label fx:id="fiveStarLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            
+            <Label text="1 Star Ratings:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <Label fx:id="oneStarLabel" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+    </VBox>
+</VBox> 

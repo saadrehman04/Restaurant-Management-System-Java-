@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<VBox spacing="20" styleClass="card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.ComplaintsController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Text styleClass="title" text="File a Complaint"/>
+    
+    <!-- Order Selection -->
+    <VBox spacing="10">
+        <Label text="Select Order:"/>
+        <ComboBox fx:id="orderComboBox" styleClass="combo-box"/>
+    </VBox>
+    
+    <!-- Complaint Message -->
+    <VBox spacing="10">
+        <Label text="Complaint Details:"/>
+        <TextArea fx:id="complaintArea" promptText="Please describe your complaint in detail..." styleClass="text-area"/>
+    </VBox>
+    
+    <!-- Submit Button -->
+    <Button text="Submit Complaint" onAction="#handleSubmitComplaint" styleClass="primary-button"/>
+    
+    <!-- Previous Complaints Section -->
+    <VBox spacing="10">
+        <Text styleClass="subtitle" text="Your Previous Complaints"/>
+        <TableView fx:id="previousComplaintsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="orderIdColumn" text="Order ID"/>
+                <TableColumn fx:id="restaurantColumn" text="Restaurant"/>
+                <TableColumn fx:id="complaintColumn" text="Complaint"/>
+                <TableColumn fx:id="statusColumn" text="Status"/>
+                <TableColumn fx:id="responseColumn" text="Response"/>
+                <TableColumn fx:id="timeColumn" text="Time"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox> 

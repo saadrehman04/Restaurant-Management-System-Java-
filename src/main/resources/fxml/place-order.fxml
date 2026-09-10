@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<HBox spacing="20" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.PlaceOrderController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <!-- Left side - Restaurant and Menu -->
+    <VBox spacing="20" HBox.hgrow="ALWAYS">
+        <Text styleClass="title" text="Place Order"/>
+        
+        <!-- Restaurant Selection -->
+        <VBox spacing="10" styleClass="card">
+            <Text text="Select Restaurant" styleClass="subtitle"/>
+            <ComboBox fx:id="restaurantComboBox" styleClass="combo-box"/>
+        </VBox>
+        
+        <!-- Filters -->
+        <HBox spacing="10" styleClass="card">
+            <ComboBox fx:id="sectionComboBox" promptText="Filter by Section" styleClass="combo-box"/>
+            <ComboBox fx:id="tagComboBox" promptText="Filter by Tag" styleClass="combo-box"/>
+        </HBox>
+        
+        <!-- Menu Items -->
+        <VBox spacing="10" styleClass="card">
+            <Text text="Menu Items" styleClass="subtitle"/>
+            <TableView fx:id="menuItemsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="itemNameColumn" text="Item Name"/>
+                    <TableColumn fx:id="itemPriceColumn" text="Price"/>
+                    <TableColumn fx:id="itemSectionColumn" text="Section"/>
+                    <TableColumn fx:id="itemTagsColumn" text="Tags"/>
+                    <TableColumn fx:id="itemQuantityColumn" text="Quantity"/>
+                    <TableColumn fx:id="itemAddColumn" text="Add"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+    
+    <!-- Right side - Cart -->
+    <VBox spacing="20" styleClass="card" prefWidth="300">
+        <Text text="Your Cart" styleClass="subtitle"/>
+        
+        <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="cartItemNameColumn" text="Item"/>
+                <TableColumn fx:id="cartItemQuantityColumn" text="Qty"/>
+                <TableColumn fx:id="cartItemPriceColumn" text="Price"/>
+                <TableColumn fx:id="cartItemRemoveColumn" text="Remove"/>
+            </columns>
+        </TableView>
+        
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Label text="Total:"/>
+            <Label fx:id="totalLabel" styleClass="total-price"/>
+        </HBox>
+        
+        <Button text="Checkout" onAction="#handleCheckout" styleClass="primary-button"/>
+    </VBox>
+</HBox> 

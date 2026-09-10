@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<VBox spacing="20" styleClass="card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.FeedbackController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Text styleClass="title" text="Restaurant Feedback"/>
+    
+    <!-- Restaurant Selection -->
+    <VBox spacing="10">
+        <Label text="Select Restaurant:"/>
+        <ComboBox fx:id="restaurantComboBox" styleClass="combo-box"/>
+    </VBox>
+    
+    <!-- Rating -->
+    <VBox spacing="10">
+        <Label text="Rating:"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <RadioButton fx:id="rating1" text="1" toggleGroup="$ratingGroup"/>
+            <RadioButton fx:id="rating2" text="2" toggleGroup="$ratingGroup"/>
+            <RadioButton fx:id="rating3" text="3" toggleGroup="$ratingGroup"/>
+            <RadioButton fx:id="rating4" text="4" toggleGroup="$ratingGroup"/>
+            <RadioButton fx:id="rating5" text="5" toggleGroup="$ratingGroup"/>
+        </HBox>
+    </VBox>
+    
+    <!-- Comment -->
+    <VBox spacing="10">
+        <Label text="Comment:"/>
+        <TextArea fx:id="commentArea" promptText="Enter your feedback here..." styleClass="text-area"/>
+    </VBox>
+    
+    <!-- Submit Button -->
+    <Button text="Submit Feedback" onAction="#handleSubmitFeedback" styleClass="primary-button"/>
+    
+    <!-- Previous Feedback Section -->
+    <VBox spacing="10">
+        <Text styleClass="subtitle" text="Your Previous Feedback"/>
+        <TableView fx:id="previousFeedbackTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="restaurantColumn" text="Restaurant"/>
+                <TableColumn fx:id="ratingColumn" text="Rating"/>
+                <TableColumn fx:id="commentColumn" text="Comment"/>
+                <TableColumn fx:id="timeColumn" text="Time"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox> 

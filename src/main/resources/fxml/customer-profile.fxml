@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<VBox spacing="20" styleClass="card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.CustomerProfileController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Text styleClass="title" text="My Profile"/>
+    
+    <GridPane vgap="10" hgap="10">
+        <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="text-field"/>
+        
+        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="text-field"/>
+        
+        <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="firstNameField" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="text-field"/>
+        
+        <Label text="Last Name:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="lastNameField" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="text-field"/>
+        
+        <Label text="Date of Birth:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="dobPicker" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        
+        <Label text="Loyalty Points:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Label fx:id="loyaltyPointsLabel" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+    </GridPane>
+    
+    <VBox spacing="10">
+        <Text styleClass="title" text="Change Password"/>
+        
+        <PasswordField fx:id="currentPasswordField" promptText="Current Password" styleClass="text-field"/>
+        <PasswordField fx:id="newPasswordField" promptText="New Password" styleClass="text-field"/>
+        <PasswordField fx:id="confirmPasswordField" promptText="Confirm New Password" styleClass="text-field"/>
+        
+        <Button text="Update Password" onAction="#handlePasswordUpdate" styleClass="primary-button"/>
+    </VBox>
+    
+    <Button text="Save Changes" onAction="#handleSaveChanges" styleClass="primary-button"/>
+</VBox> 

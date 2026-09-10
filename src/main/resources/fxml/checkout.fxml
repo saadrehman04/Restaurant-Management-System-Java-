@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<VBox spacing="20" styleClass="card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurant.controller.CheckoutController">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Text styleClass="title" text="Checkout"/>
+    
+    <!-- Order Summary -->
+    <VBox spacing="10">
+        <Text styleClass="subtitle" text="Order Summary"/>
+        <TableView fx:id="itemsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="itemNameColumn" text="Item"/>
+                <TableColumn fx:id="quantityColumn" text="Quantity"/>
+                <TableColumn fx:id="priceColumn" text="Price"/>
+            </columns>
+        </TableView>
+        <Label fx:id="totalLabel" styleClass="total-label"/>
+    </VBox>
+    
+    <!-- Payment Details -->
+    <VBox spacing="10">
+        <Text styleClass="subtitle" text="Payment Details"/>
+        <GridPane vgap="10" hgap="10">
+            <Label text="Payment Method:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="paymentMethodCombo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Card Number:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="cardNumberField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            
+            <Label text="Expiry Date:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="expiryDateField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            
+            <Label text="CVV:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <PasswordField fx:id="cvvField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+    </VBox>
+    
+    <!-- Delivery Details -->
+    <VBox spacing="10">
+        <Text styleClass="subtitle" text="Delivery Details"/>
+        <GridPane vgap="10" hgap="10">
+            <Label text="Delivery Address:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextArea fx:id="addressArea" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Phone Number:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            
+            <Label text="Delivery Instructions:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextArea fx:id="instructionsArea" prefRowCount="2" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+    </VBox>
+    
+    <!-- Action Buttons -->
+    <HBox spacing="10">
+        <Button text="Place Order" onAction="#handlePlaceOrder" styleClass="primary-button"/>
+        <Button text="Cancel" onAction="#handleCancel" styleClass="secondary-button"/>
+    </HBox>
+</VBox> 
